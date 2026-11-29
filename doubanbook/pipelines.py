@@ -5,13 +5,15 @@
 # Don't forget to add your pipeline to the ITEM_PIPELINES setting
 # See: http://doc.scrapy.org/en/latest/topics/item-pipeline.html
 
+import os
+
 from sqlalchemy import create_engine,Table,MetaData
 
 class DoubanbookPipeline(object):
 
     def process_item(self, item, spider):
         #创建到数据库的连接，echo=ture表示用logging输出调试结果
-        mysql_engine = create_engine("mysql://root:123456@localhost:3306/test?charset=utf8&use_unicode=0",echo=True)
+        mysql_engine = create_engine(os.environ.get("MYSQL_URL", "mysql://root@localhost:3306") + "/test?charset=utf8&use_unicode=0", echo=True)
         #跟踪表属性
         metadata = MetaData(mysql_engine)
         user_table = Table('DoubanbookItem',metadata,autoload=True,autoload_with=mysql_engine)
