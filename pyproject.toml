@@ -21,7 +21,7 @@ classifiers = [
 dependencies = [
     "scrapy>=2.13,<3",
     "beautifulsoup4>=4.12",
-    "lxml>=5.2",
+    "lxml>=6.2.1",
 ]
 
 [project.optional-dependencies]
